@@ -83,10 +83,31 @@ body.list .chk input{width:28px;height:28px}
 body.list .chk.paulo.on,body.list .chk.andre.on{background:transparent}
 .more{display:none}
 body.list .more{display:inline-block;align-self:flex-start;border:0;background:transparent;color:var(--acc);font-size:.8rem;padding:2px 0;cursor:pointer}
+
+/* compact header */
+header{padding:10px 14px 8px}
+header h1{font-size:1.2rem;margin:0 0 2px}
+header p{font-size:.78rem}
+.bar{padding:6px 10px;gap:6px}
+.overalls{gap:10px;flex-wrap:nowrap}
+.overalls .overall{flex:1 1 0;min-width:0}
+.overall b{font-size:.82rem}
+.overall b span:last-child{font-weight:600;color:var(--mut);white-space:nowrap}
+.pb{height:6px;margin-top:2px}
+.tools{flex-wrap:nowrap;gap:6px}
+.searchbox{flex:1 1 auto}
+.searchbox input{padding:7px 4px;font-size:.95rem}
+#viewseg{flex:none}
+#viewseg button{padding:7px 11px;font-size:.85rem}
+#seg{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;border:0;border-radius:0;gap:6px;padding:1px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#seg::-webkit-scrollbar{display:none}
+#seg button{flex:none;border:1px solid var(--acc);border-radius:999px;padding:5px 11px;font-size:.8rem;white-space:nowrap}
+.actions{flex:1 1 100%;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto}
+.actions .btn,.actions .sel{padding:5px 9px;font-size:.8rem;white-space:nowrap}
+.sync{font-size:.74rem;line-height:1.2}
 </style></head><body>
 <header><h1>Superbook Episode Checklist</h1><p>The CBN animated series with Chris, Joy &amp; Gizmo (2011 &ndash; ) &middot; English episodes only &middot; each family ticks the episodes it has watched</p></header>
 <div class="bar">
- <div id="sync" class="sync">Connecting to shared checklist&hellip;</div>
  <div class="overalls">
   <div class="overall"><b><span>Paulo&#39;s family</span><span id="ovP">0 / 0</span></b><div class="pb p"><i id="ovPb"></i></div></div>
   <div class="overall"><b><span>Andre&#39;s family</span><span id="ovA">0 / 0</span></b><div class="pb a"><i id="ovAb"></i></div></div>
@@ -96,11 +117,14 @@ body.list .more{display:inline-block;align-self:flex-start;border:0;background:t
   <div class="seg" id="viewseg" aria-label="View"><button data-v="cards" class="on">Cards</button><button data-v="list">List</button></div>
  </div>
  <div class="seg" id="seg"><button data-f="all" class="on">All</button><button data-f="wp">Watched by Paulo&#39;s family</button><button data-f="np">Not watched by Paulo&#39;s family</button><button data-f="wa">Watched by Andre&#39;s family</button><button data-f="na">Not watched by Andre&#39;s family</button><button data-f="wb">Watched by both</button><button data-f="ne">Not watched by either</button></div>
+ <div class="actions">
  <button class="btn" id="exp">Export</button>
  <button class="btn" id="imp">Import (merge)</button>
  <select class="sel" id="cpywho" aria-label="Which family"><option value="paulo">Paulo&#39;s family</option><option value="andre">Andre&#39;s family</option></select>
  <button class="btn" id="cpy">Copy unwatched</button>
+ </div>
  <input type="file" id="file" accept=".json,application/json" class="hide">
+ <div id="sync" class="sync">Connecting to shared checklist&hellip;</div>
 </div>
 <main id="main"></main>
 <div id="nomatch" class="hide">No episodes match your search or filter.</div>
